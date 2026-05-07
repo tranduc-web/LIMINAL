@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tranduc | SOURCE CODE & FILE REG AIM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }  body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: #010101;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 25%, #010101 90%),
+                        url('https://i.ibb.co/tPJrMwbC/lv-0-20260418004928.jpg');
+            background-repeat: no-repeat;
+            background-position: top center;
+            background-size: auto 29.5%;
+            background-color: #000000;
+            padding-top: 49vh;
+        }/* 1 sao băng lọ chéo*/
+.beacon-card {
+    position: relative;
+    overflow: hidden;
+}.shooting-stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), #0cf, rgba(0, 204, 255, 0));
+    border-radius: 50%;
+    animation: shootAll linear infinite;
+    opacity: 0;
+    box-shadow: 0 0 5px #0cf, 0 0 10px rgba(0, 204, 255, 0.5);
+}@keyframes shootAll {
+    0% {
+        transform: translateX(0) translateY(0) rotate(35deg);
+        opacity: 0;
+    }   8% {
+        opacity: 1;
+    }   75% {
+        opacity: 0.6;
+    }   100% {
+        transform: translateX(-350px) translateY(750px) rotate(35deg);
+        opacity: 0;
+    }
+}/* trái chéo*/
+.shooting-star:nth-child(1)  { left: 0%; top: 0%; animation-duration: 2.8s; animation-delay: 0s; }
+.shooting-star:nth-child(2)  { left: 3%; top: 5%; animation-duration: 3.0s; animation-delay: 1.0s; }
+/* trên chéo*/
+.shooting-star:nth-child(3)  { left: 25%; top: 0%; animation-duration: 2.6s; animation-delay: 0.4s; }
+.shooting-star:nth-child(4)  { left: 50%; top: 0%; animation-duration: 3.2s; animation-delay: 1.6s; }
+.shooting-star:nth-child(5)  { left: 75%; top: 0%; animation-duration: 2.4s; animation-delay: 2.8s; }
+/* phải chéo*/
+.shooting-star:nth-child(6)  { left: 95%; top: 0%; animation-duration: 2.9s; animation-delay: 0.8s; }
+.shooting-star:nth-child(7)  { left: 100%; top: 5%; animation-duration: 3.1s; animation-delay: 2.0s; }
+/* chéo phải*/
+.shooting-star:nth-child(8)  { left: 97%; top: 25%; animation-duration: 2.7s; animation-delay: 1.2s; }
+.shooting-star:nth-child(9)  { left: 98%; top: 50%; animation-duration: 3.3s; animation-delay: 2.4s; }
+.shooting-star:nth-child(10) { left: 96%; top: 75%; animation-duration: 2.5s; animation-delay: 3.6s; }
+/* dưới phải*/
+.shooting-star:nth-child(11) { left: 95%; top: 95%; animation-duration: 2.8s; animation-delay: 0.2s; }
+.shooting-star:nth-child(12) { left: 100%; top: 90%; animation-duration: 3.0s; animation-delay: 1.4s; }
+/* dưới chéo */
+.shooting-star:nth-child(13) { left: 50%; top: 95%; animation-duration: 2.6s; animation-delay: 2.6s; }
+.shooting-star:nth-child(14) { left: 25%; top: 97%; animation-duration: 3.2s; animation-delay: 0.6s; }
+/* dưới trái chéo*/
+.shooting-star:nth-child(15) { left: 0%; top: 95%; animation-duration: 2.9s; animation-delay: 1.8s; }
+.shooting-star:nth-child(16) { left: 5%; top: 90%; animation-duration: 3.1s; animation-delay: 3.0s; }
+/* trái chéo */
+.shooting-star:nth-child(17) { left: 0%; top: 75%; animation-duration: 2.7s; animation-delay: 0.9s; }
+.shooting-star:nth-child(18) { left: 2%; top: 50%; animation-duration: 3.3s; animation-delay: 2.1s; }
+.shooting-star:nth-child(19) { left: 1%; top: 25%; animation-duration: 2.5s; animation-delay: 3.3s; }
+/* ở giữa chéo xuống góc 45° */
+.shooting-star:nth-child(20) { left: 45%; top: 10%; animation-duration: 3.0s; animation-delay: 1.5s; }   .beacon-card {
+            max-width: 580px;
+            width: 100%;
+            margin: 0 auto 30px;
+            background: rgba(0, 3, 8, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 40px;
+            padding: 18px 18px 12px;
+            border: 1.5px solid #0cf;
+            box-shadow: 0 0 24px rgba(0, 204, 255, 0.35), inset 0 0 8px rgba(0, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+        }  .card-header {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 204, 255, 0.35);
+            margin-bottom: 6px;
+        }   /* avata tranduc - BON */.avatar {
+    width: 110px;
+    height: 110px;
+    position: relative;
+    border-radius: 50%;
+    overflow: visible;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    
+    /* Hiệu ứng nổi */
+    animation: floatAvatar 3s ease-in-out infinite;
+}
+/* Ảnh bên trong */.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+    border: 2px solid #0cf;
+}
+/* Vòng cyber bên ngoài */
+.avatar::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #0cf;
+    border-right-color: #0cf;
+    border-bottom-color: #ff00ff;
+    border-left-color: #ff00ff;
+    animation: spinCyber 4s linear infinite;
+    z-index: 0;
+    box-shadow: 
+        0 0 10px #0cf,
+        0 0 20px rgba(0, 204, 255, 0.4),
+        inset 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+/* Vòng cyber thứ 2  */
+.avatar::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    right: -14px;
+    bottom: -14px;
+    border-radius: 50%;
+    border: 2px dashed transparent;
+    border-top-color: #ff00ff;
+    border-left-color: #0cf;
+    animation: spinCyber 3s linear infinite reverse;
+    z-index: 0;
+    opacity: 0.7;
+}/* Góc cắt cyber - 4 tam giác nhỏ ở 4 góc */
+.avatar .cyber-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: #0cf;
+    border-style: solid;
+    z-index: 2;
+}.avatar .corner-tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+    border-radius: 2px 0 0 0;
+}
+.avatar .corner-tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+    border-radius: 0 2px 0 0;
+}
+.avatar .corner-bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+    border-radius: 0 0 0 2px;
+}
+.avatar .corner-br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+    border-radius: 0 0 2px 0;
+}
+@keyframes spinCyber {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatAvatar {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Hover - dừng quay, glow mạnh */
+.avatar:hover {
+    animation-play-state: paused;
+}
+.avatar:hover::before {
+    border-top-color: #4effff;
+    border-right-color: #4effff;
+    border-bottom-color: #ff55ff;
+    border-left-color: #ff55ff;
+    box-shadow: 
+        0 0 20px #4effff,
+        0 0 40px rgba(0, 204, 255, 0.8),
+        0 0 60px rgba(255, 0, 255, 0.4);
+}
+.avatar:hover::after {
+    border-top-color: #ff55ff;
+    border-left-color: #4effff;
+}
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }      .username {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 900;
+            margin: 6px 0 2px;
+            letter-spacing: 2px;
+            color: #ccffff;
+            text-shadow: 0 0 5px #00ccff, 0 0 12px #00aaff, 0 0 20px #0088ff;
+            background: rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            width: 100%;
+            backdrop-filter: blur(2px);
+            line-height: 1.1;
+        }
+
+        .badge {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2px;
+        }
+        .badge span {
+            background: rgba(0, 20, 30, 0.75);
+            border: 1px solid #0cf;
+            box-shadow: 0 0 6px #0cf;
+            padding: 5px 18px;
+            border-radius: 60px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #e0f3ff;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* === VÙNG CUỘN CÓ HIỆU ỨNG BÓNG MỜ === */
+        .scroll-wrapper {
+            position: relative;
+            flex-shrink: 0;
+            margin: 4px 0;
+        }
+
+        /* Bóng mờ phía trên */
+        .scroll-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to bottom, rgba(0, 20, 30, 0.9), transparent);
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 20px 20px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .scroll-wrapper.scrolled::before {
+            opacity: 1;
+        }
+
+        /* Bóng mờ phía dưới */
+        .scroll-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top, rgba(0, 20, 30, 0.9), transparent);
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .scroll-area {
+            max-height: 40vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 10px 8px 6px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mũi tên chỉ dẫn cuộn */
+        .scroll-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 0;
+            color: #0cf;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            animation: pulse-arrow 2s infinite;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-top: -2px;
+            margin-bottom: 4px;
+        }
+        .scroll-indicator i {
+            font-size: 14px;
+        }
+
+        @keyframes pulse-arrow {
+            0%, 100% { opacity: 0.6; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(3px); }
+        }
+
+        .desc-box {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 18px 20px;
+            border: 1.2px solid #0cf;
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.25), inset 0 0 4px rgba(0, 255, 255, 0.1);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .desc-header {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #ccf5ff, #0cf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.3;
+        }
+
+        .service-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .service-category {
+            background: rgba(0, 50, 65, 0.4);
+            border-radius: 20px;
+            padding: 6px 0 8px 0;
+        }
+
+        .category-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0cf;
+            text-shadow: 0 0 4px #0cf;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid #0cf;
+            padding-left: 14px;
+        }
+
+        .price-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-left: 14px;
+        }
+
+        .price-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 13px;
+            border-bottom: 1px dashed rgba(0, 204, 255, 0.3);
+            padding-bottom: 5px;
+        }
+         
+        .price-name {
+            color: #eef5ff;
+            font-weight: 600;
+        }
+        .price-number {
+            color: #88f7ff;
+            font-weight: 800;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .desc-text {
+            font-size: 12px;
+            color: #b0e8ff;
+            margin-top: 4px;
+        }
+
+        .highlight-commit {
+            background: rgba(0, 30, 40, 0.55);
+            border-left: 4px solid #0cf;
+            border-radius: 20px;
+            padding: 10px 14px 10px 18px;
+            margin-top: 10px;
+            box-shadow: 0 0 8px rgba(0, 204, 255, 0.3);
+        }
+
+        .desc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #eef5ff;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .desc-icon {
+            color: #0cf;
+            min-width: 28px;
+            text-align: center;
+            font-size: 18px;
+            filter: drop-shadow(0 0 2px #0cf);
+        }
+
+        .desc-item strong, .desc-text strong {
+            color: #88f7ff;
+            font-weight: 800;
+            text-shadow: 0 0 2px #0088aa;
+        }
+
+        .work-time-box {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 20px;
+            padding: 12px 18px;
+            border: 1.2px solid #0cf;
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.25), inset 0 0 4px rgba(0, 255, 255, 0.1);
+            margin-top: 12px;
+            flex-shrink: 0;
+            text-align: center;
+            font-size: 13px;
+            color: #eef5ff;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .work-time-box i {
+            color: #0cf;
+            margin-right: 6px;
+        }
+
+        .work-time-box .highlight {
+            color: #88f7ff;
+            font-weight: 900;
+            text-shadow: 0 0 4px #0088aa;
+        }
+
+        .bank-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 18px 20px;
+            border: 1.2px solid #0cf;
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.25), inset 0 0 4px rgba(0, 255, 255, 0.1);
+            transition: all 0.2s;
+            margin-top: 14px;
+            flex-shrink: 0;
+        }
+
+        .bank-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: #bbf0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            text-shadow: 0 0 3px #0cf;
+        }
+
+        .qr-placeholder {
+            background: #001a22;
+            border-radius: 24px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px auto;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #0cf;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+            background: white;
+        }
+
+        .bank-info {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+            border-radius: 20px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #d4f1ff;
+            font-weight: 600;
+            border: 1px solid #2c9fbb;
+        }
+
+        .bank-info strong {
+            color: #0cf;
+            font-weight: 900;
+        }
+
+        .qr-note {
+            font-size: 11px;
+            margin-top: 8px;
+            color: #b8e2f2;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+            flex-shrink: 0;
+        }
+
+        .link-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .link-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1.2px solid #0cf;
+            padding: 11px 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #e6f7ff;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.25s ease;
+            backdrop-filter: blur(3px);
+            box-shadow: 0 0 4px rgba(0, 204, 255, 0.3);
+        }
+
+        .link-btn i {
+            font-size: 20px;
+            width: 26px;
+            text-align: center;
+            color: #0cf;
+        }
+
+        .fab.fa-zalo-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a6b9e;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: 'Segoe UI', 'Inter', sans-serif;
+            font-style: normal;
+            box-shadow: 0 0 6px #0cf;
+        }
+
+        .link-btn:hover {
+            background: rgba(0, 40, 50, 0.9);
+            border-color: #4effff;
+            transform: translateY(-1px);
+            box-shadow: 0 0 14px #0cf;
+        }
+
+        .link-caption {
+            font-size: 10.5px;
+            color: #b3e4ff;
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+        }
+
+        .footer {
+            flex-shrink: 0;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 14px;
+            color: #b0e0ff;
+            border-top: 1px solid rgba(0, 204, 255, 0.5);
+            padding-top: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 2px #0cf;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding-top: 12vh;
+            }
+            .beacon-card {
+                padding: 14px 12px 10px;
+                border-radius: 32px;
+            }
+            .username { font-size: 32px; letter-spacing: 1px; }
+            .price-item { flex-direction: column; gap: 3px; }
+            .qr-placeholder { width: 130px; height: 130px; }
+            .desc-header { font-size: 16px; }
+            .avatar { width: 90px; height: 90px; }
+            .category-title { font-size: 13px; }
+            .scroll-area { max-height: 32vh; }
+            .work-time-box { font-size: 12px; padding: 10px 14px; }
+        }
+
+        /* === THANH CUỘN RÕ RÀNG === */
+        .scroll-area::-webkit-scrollbar {
+            width: 12px;
+        }
+        .scroll-area::-webkit-scrollbar-track {
+            background: rgba(0, 20, 30, 0.6);
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid rgba(0, 204, 255, 0.2);
+        }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #0cf, #00aaff, #0cf);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 204, 255, 0.6);
+            box-shadow: 0 0 8px rgba(0, 204, 255, 0.5);
+        }
+        .scroll-area::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #4effff, #0cf, #4effff);
+            box-shadow: 0 0 14px rgba(0, 204, 255, 0.8);
+        }
+/* Nút nhạc dạng thanh ngang - Cyber Premium (NHỎ GỌN) */
+.music-cyber-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+/* Khung chính của nút - NHỎ HƠN */
+.music-btn-container {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 50px;
+    padding: 5px 12px 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.2px solid #0cf;
+    box-shadow: 0 0 10px rgba(0, 204, 255, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Icon nhạc - NHỎ */
+.music-icon-wrapper {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0cf, #0088aa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 0 8px rgba(0, 204, 255, 0.6);
+}
+
+.music-icon-wrapper i {
+    font-size: 13px;
+    color: #fff;
+    text-shadow: 0 0 5px #0cf;
+}
+
+/* Text bên cạnh - CHỮ NHỎ */
+.music-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.music-status {
+    font-size: 9px;
+    font-weight: bold;
+    color: #0cf;
+    letter-spacing: 0.5px;
+}
+
+.music-track {
+    font-size: 7px;
+    color: #b0e0ff;
+    opacity: 0.8;
+}
+
+/* Thanh sóng nhạc - NHỎ */
+.music-wave {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.wave-bar {
+    width: 2px;
+    height: 10px;
+    background: #0cf;
+    border-radius: 2px;
+    transition: all 0.1s;
+}
+
+/* Điều chỉnh animation cho thanh sóng nhỏ */
+.music-cyber-btn.playing .wave-bar:nth-child(1) { height: 6px; }
+.music-cyber-btn.playing .wave-bar:nth-child(2) { height: 14px; }
+.music-cyber-btn.playing .wave-bar:nth-child(3) { height: 10px; }
+.music-cyber-btn.playing .wave-bar:nth-child(4) { height: 8px; }
+.music-cyber-btn.playing .wave-bar:nth-child(5) { height: 12px; }
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 550px) {
+    .music-cyber-btn {
+        top: 10px;
+        right: 10px;
+    }
+    .music-btn-container {
+        padding: 4px 10px 4px 6px;
+        gap: 6px;
+    }
+    .music-icon-wrapper {
+        width: 24px;
+        height: 24px;
+    }
+    .music-icon-wrapper i {
+        font-size: 11px;
+    }
+    .music-status {
+        font-size: 8px;
+    }
+    .music-track {
+        font-size: 6px;
+    }
+    .wave-bar {
+        width: 1.5px;
+    }
+}
+    </style>
+</head>
+<body>
+    <audio id="tranduc_music"></audio>
+<script>
+// Danh sách các nhạc buồn của tranduc
+const musicList = [
+    
+   "https://files.catbox.moe/mxqpga.mp3",
+   "https://files.catbox.moe/mh287a.mp3",
+   "https://files.catbox.moe/gpwu00.mp3",
+   "https://files.catbox.moe/3mf9jj.mp3",
+   "https://files.catbox.moe/nxwvcz.mp3",
+   "https://files.catbox.moe/yo79nc.mp3"
+];
+
+const trackNames = ["Bài 1", "Bài 2", "Bài 3", "Bài 4", "Bài 5", "Bài 6"];
+let currentTrack = 0;
+let playAttempts = 0;
+const audio = document.getElementById('tranduc_music');
+const maxAttempts = 10;
+
+// đknfbjckdiejsjkdkdkdjdjhdhxjdjdiduehbcjxoaiwishdbxncjjx
+window.currentTrack = currentTrack;
+
+if (audio) {
+    audio.loop = false;
+
+    function playMusic() {
+        audio.src = musicList[currentTrack];
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                console.log("Phat thanh cong: bai " + (currentTrack + 1));
+                playAttempts = 0;
+                updateMusicButtonUI();
+            }).catch(error => {
+                console.log("Bi chan, cho tuong tac...");
+                attemptFallbackPlay();
+            });
+        }
+    }
+
+    function attemptFallbackPlay() {
+        if (playAttempts < maxAttempts) {
+            playAttempts++;
+            setTimeout(() => {
+                if (audio.paused) {
+                    audio.play().catch(e => {});
+                    updateMusicButtonUI();
+                }
+            }, 500 * playAttempts);
+        }
+    }
+
+    function nextTrack() {
+        currentTrack = (currentTrack + 1) % musicList.length;
+        window.currentTrack = currentTrack;
+        playMusic();
+        updateMusicButtonUI();
+    }
+
+    audio.addEventListener('ended', nextTrack);
+    window.addEventListener('load', () => playMusic());
+
+    // Unlock rào cảng
+    const interactions = ['click', 'touchstart', 'touchend'];
+    interactions.forEach(eventType => {
+        document.addEventListener(eventType, () => {
+            if (audio.paused && audio.src) {
+                audio.play().catch(e => {});
+                updateMusicButtonUI();
+            }
+        });
+    });
+
+    let touchStartY = 0, hasMoved = false;
+    document.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+        hasMoved = false;
+    });
+    document.addEventListener('touchmove', (e) => {
+        const touchEndY = e.touches[0].clientY;
+        const diffY = touchStartY - touchEndY;
+        if (Math.abs(diffY) > 10 && !hasMoved) {
+            hasMoved = true;
+            if (audio.paused && audio.src) {
+                audio.play().catch(e => {});
+                updateMusicButtonUI();
+            }
+        }
+    });
+    document.addEventListener('touchend', () => {
+        if (audio.paused && audio.src) {
+            audio.play().catch(e => {});
+            updateMusicButtonUI();
+        }
+    });
+
+    let audioContextInitialized = false;
+    document.addEventListener('click', () => {
+        if (!audioContextInitialized && audio.paused) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+                const dummyContext = new AudioContext();
+                dummyContext.resume().then(() => dummyContext.close());
+            }
+            audio.play().catch(e => {});
+            updateMusicButtonUI();
+            audioContextInitialized = true;
+        }
+    }, { once: true });
+   // cc ba m cc ba m
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && audio.paused) {
+            setTimeout(() => {
+                if (audio.paused) audio.play().catch(e => {});
+                updateMusicButtonUI();
+            }, 100);
+        }
+    });
+
+    console.log("Trinh phat nhac da san sang!");
+}
+
+// nút nhậc
+function updateMusicButtonUI() {
+    const btn = document.getElementById('musicCyberBtn');
+    const icon = document.getElementById('musicCyberIcon');
+    const statusSpan = document.getElementById('musicStatus');
+    const trackSpan = document.getElementById('musicTrack');
+    
+    if (!btn) return;
+    
+    if (audio.paused) {
+        btn.classList.remove('playing');
+        if (icon) icon.className = 'fas fa-play';
+        if (statusSpan) statusSpan.innerHTML = '▶ PHÁT NHẠC';
+        if (trackSpan) trackSpan.innerHTML = `${trackNames[currentTrack]} (${currentTrack + 1}/6) - Tạm dừng`;
+    } else {
+        btn.classList.add('playing');
+        if (icon) icon.className = 'fas fa-pause';
+        if (statusSpan) statusSpan.innerHTML = '⏸ ĐANG PHÁT';
+        if (trackSpan) trackSpan.innerHTML = `${trackNames[currentTrack]} (${currentTrack + 1}/6)`;
+    }
+}
+
+// điều kiện bấm nútt
+const musicBtn = document.getElementById('musicCyberBtn');
+if (musicBtn) {
+    musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+            audio.play().catch(err => console.log("Lỗi:", err));
+        } else {
+            audio.pause();
+        }
+        updateMusicButtonUI();
+    });
+}
+
+// Set lại giao diejen
+setTimeout(updateMusicButtonUI, 100);
+</script>
+
+<div class="beacon-card">
+    <div class="shooting-stars-container">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+          <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+          <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+  
+    <div class="card-header">
+     <div class="avatar">
+    <img src="https://i.ibb.co/PZgpG3nh/SAVE-20260417-194648.jpg" alt="Avatar Tranduc Neon">
+    
+</div>        <div class="username">𝙏𝙧𝙖𝙣𝙙𝙪𝙘</div>
+        <div class="badge">
+            <span>⚡ · FILE - REG - AIM - SOURCE ⚡</span>
+        </div>
+    
+<div class="music-cyber-btn" id="musicCyberBtn">
+    <div class="music-btn-container">
+        <div class="music-icon-wrapper">
+            <i class="fas fa-play" id="musicCyberIcon"></i>
+        </div>
+        <div class="music-text">
+            <span class="music-status" id="musicStatus">▶ PHÁT NHẠC</span>
+            <span class="music-track" id="musicTrack">Bài 1/6</span>
+        </div>
+        <div class="music-wave">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i> CUỘN XUỐNG ĐỂ XEM DỊCH VỤ <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <div class="scroll-wrapper" id="scrollWrapper">
+        <div class="scroll-area" id="scrollArea">
+            <div class="desc-box">
+                <div class="desc-header">🌀 CHUYÊN CUNG CẤP ĐỒ CHƠI CHẤT LƯỢNG CAO 🌀</div>
+                
+                <div class="service-grid">
+                   
+                    <div class="service-category">
+                        <div class="category-title"><i class="fas fa-mobile-alt"></i> FILE - REG SIÊU VIP</div>
+                        <div class="price-list">
+                            <div class="price-item"><span class="price-name">📱 FILE IOS (iPhone)</span><span class="price-number">50.000₫ - 600.000₫</span></div>
+                            <div class="price-item"><span class="price-name">🤖 FILE ANDROID</span><span class="price-number">20.000₫ - 600.000₫</span></div>
+                        </div>
+                             <div class="desc-text" style="font-size:12px; margin-top:6px; padding-left:14px; color: #9c95ff;">
+                            ♨️File vip,chất lượng và độ tác dụng phù hợp với giá cả
+                        </div>
+                        
+                    </div>
+
+            
+                    <div class="service-category">
+                        <div class="category-title"><i class="fas fa-code"></i> BÁN SOURCE CODE</div>
+                        <div class="price-list">
+                            <div class="price-item"><span class="price-name">📦 1 Combo 30 Code (Java, C#, C++, XML...)</span><span class="price-number">Liên hệ</span></div>
+                            <div class="price-item"><span class="price-name">⚡ 1 SOURCE CODE BẤT KỲ</span><span class="price-number">300.000₫</span></div>
+                            <div class="desc-text" style="font-size:12px; margin-top:4px;">🎯 Bám đầu, Nhẹ tâm, Fix rung lố, All chức năng</div>
+                        </div>
+                    </div>
+
+            
+                    <div class="service-category">
+                        <div class="category-title"><i class="fas fa-key"></i> BÁN KEY FAKE LAG</div>
+                        <div class="price-list">
+                            <div class="price-item"><span class="price-name">📅 Key 1 Ngày</span><span class="price-number">10.000₫</span></div>
+                            <div class="price-item"><span class="price-name">📆 Key 1 Tuần</span><span class="price-number">60.000₫</span></div>
+                            <div class="price-item"><span class="price-name">🗓️ Key 1 Tháng</span><span class="price-number">180.000₫</span></div>
+                            <div class="price-item"><span class="price-name">♾️ Key Vĩnh Viễn</span><span class="price-number">300.000₫</span></div>
+                        </div>
+                              <div class="desc-text" style="font-size:12px; margin-top:6px; padding-left:14px; color: #00ffff;">
+                            ✅ Mua key Fake lag được kèm theo app apk để chơi
+                        </div>
+                        
+                    </div>
+
+         
+                    <div class="service-category">
+                        <div class="category-title"><i class="fas fa-graduation-cap"></i> ĐÀO TẠO CHUYÊN SÂU</div>
+                        <div class="price-list">
+                            <div class="price-item"><span class="price-name">📱 IOS (Mobileconfig / Shadowrocket)</span><span class="price-number">300.000₫</span></div>
+                            <div class="price-item"><span class="price-name">⌨️ IOS (Khẩu lệnh / Dấu câu)</span><span class="price-number">150.000₫</span></div>
+                            <div class="price-item"><span class="price-name">🤖 ANDROID (SO, INI, CFG...)</span><span class="price-number">300.000₫</span></div>
+                            <div class="price-item"><span class="price-name">📟 ANDROID (Termux)</span><span class="price-number">150.000₫</span></div>
+                            <div class="price-item"><span class="price-name">🎓 Học Code C++ (PTIT) & Ngôn ngữ khác</span><span class="price-number">Liên hệ</span></div>
+                        </div>
+                        <div class="desc-text" style="font-size:12px; margin-top:6px; padding-left:14px; color: #00ffff;">
+                            ✅ Học làm file sẽ cấp đủ code lẫn form để make
+                        </div>
+                    </div>
+
+           
+                    <div class="service-category">
+                        <div class="category-title"><i class="fas fa-cogs"></i> DỊCH VỤ KHÁC</div>
+                        <div class="price-list">
+                            <div class="price-item"><span class="price-name">📨 DAME SMS</span><span class="price-number">Từ 20K</span></div>
+                            <div class="price-item"><span class="price-name">🌐 Làm WEB cá nhân</span><span class="price-number">Từ 100K</span></div>
+                            <div class="price-item"><span class="price-name">📦 PROXY - MENU - IMAZING - IPA</span><span class="price-number">Liên hệ</span></div>
+                        </div>
+                    </div>
+
+      
+                    <div class="desc-item highlight-commit">
+                        <span class="desc-icon">⭐</span>
+                        <span class="desc-text"><strong>CAM KẾT ĐẶC BIỆT:</strong><br>
+                        ✅ Hỗ trợ tận mồm khi DONE sản phẩm<br>
+                        ✅ Dạy qua Discord call 1-1 hoặc gửi video chi tiết<br>
+                        ✅ Uy tín, tận tâm, hỗ trợ lâu dài</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    <div class="work-time-box">
+        <i class="fas fa-clock"></i> <span class="highlight">💬 Nói chung là Có Hết - IB là có</span><br>
+        <i class="fas fa-calendar-alt"></i> ⏰ Thời gian làm việc: <span class="highlight">7h00 → 23h00</span> mỗi ngày
+    </div>
+
+   
+    <div class="bank-card">
+        <div style="font-size: 13.5px; font-weight: 700; color: #ffe57f; text-shadow: 0 0 3px #0cf; text-align: center; margin-bottom: 14px; line-height: 1.6;">
+            Nếu mà ae muốn mua File mình trong lúc đợi mình lâu quá thì ae bank vào mã này rồi chụp màn hình gửi qua cho mình + Tên máy, mình sẽ thấy và Done ngay cho ae
+        </div>
+              
+        <div class="bank-title">♥️ MÃ QR DONATE ♥️</div>
+        <div class="qr-placeholder">
+            <img src="https://i.ibb.co/XrjmKPtB/IMG-20260507-120258.png" alt="QR Ngân hàng Neon Edition" id="bankQR">
+        </div>
+        <div class="bank-info">
+            💳 <strong>VÍ QR:</strong> ZALO PAY & MBBANK<br>
+            🔢 <strong>Số TK:</strong> 0584429837<br>
+            👤 <strong>Chủ TK:</strong> TRẦN ĐỨC
+        </div>
+        <div class="qr-note">📱 Chụp màn hình hoặc lưu ảnh → Mở app ngân hàng quét mã QR</div>
+    </div>
+
+    
+    <div class="links-grid">
+        <div class="link-wrapper">
+            <a href="https://zalo.me/0584429837" class="link-btn" target="_blank">
+                <i class="fab fa-zalo-custom">ZL</i> ZALO CHÍNH CHỦ (0584429837)
+            </a>
+            <div class="link-caption">📌 Liên hệ trực tiếp - Tư vấn, mua file, source code & hỗ trợ kỹ thuật</div>
+        </div>
+
+        <div class="link-wrapper">
+            <a href="https://www.facebook.com/share/1GqtYEiS7B/" class="link-btn" target="_blank">
+                <i class="fab fa-facebook"></i> FACEBOOK - đức trần
+            </a>
+            <div class="link-caption">🔍 Xem feedback thực tế, đánh giá từ cộng đồng game thủ và coder</div>
+        </div>
+
+        <div class="link-wrapper">
+            <a href="https://zalo.me/g/qczbuz271" class="link-btn" target="_blank">
+                <i class="fas fa-users"></i> NHÓM ZALO CỘNG ĐỒNG
+            </a>
+            <div class="link-caption">💬 Giao lưu, chia sẻ config, data, file reg, săn code miễn phí</div>
+        </div>
+
+        <div class="link-wrapper">
+            <a href="mailto:tduc52220@gmail.com" class="link-btn" target="_blank">
+                <i class="fab fa-gmail"></i> GMAIL (tduc52220@gmail.com)
+            </a>
+            <div class="link-caption">📢 Kênh hỗ trợ phụ - liên hệ khi Zalo bận</div>
+        </div>
+    </div>
+
+    
+    <div class="footer">⚡ 2024 Tranduc - FILE REG AIM MENU ⚡<br>🔹 HỖ TRỢ 1-1 QUA DISCORD / ZALO CALL 🔹</div>
+</div>
+
+<script>
+    (function() {
+       
+        const cards = document.querySelectorAll('.desc-box, .bank-card, .link-btn, .work-time-box');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if(card.classList.contains('link-btn')) {
+                    card.style.boxShadow = '0 0 14px #0cf';
+                } else {
+                    card.style.boxShadow = '0 0 16px rgba(0, 204, 255, 0.6)';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if(card.classList.contains('link-btn')) {
+                    card.style.boxShadow = '0 0 4px rgba(0, 204, 255, 0.3)';
+                } else {
+                    card.style.boxShadow = '0 0 10px rgba(0, 204, 255, 0.25)';
+                }
+            });
+        });
+
+        const avatarDiv = document.querySelector('.avatar');
+        if(avatarDiv) {
+            avatarDiv.addEventListener('mouseenter', () => {
+                avatarDiv.style.boxShadow = '0 0 24px #0cf, 0 0 32px #0cf';
+            });
+            avatarDiv.addEventListener('mouseleave', () => {
+                avatarDiv.style.boxShadow = '0 0 12px #0cf, 0 0 24px rgba(0, 204, 255, 0.5)';
+            });
+        }
+
+        
+        const scrollArea = document.getElementById('scrollArea');
+        const scrollWrapper = document.getElementById('scrollWrapper');
+        
+        if(scrollArea && scrollWrapper) {
+            scrollArea.addEventListener('scroll', function() {
+                if(this.scrollTop > 10) {
+                    scrollWrapper.classList.add('scrolled');
+                } else {
+                    scrollWrapper.classList.remove('scrolled');
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
